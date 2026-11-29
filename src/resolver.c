@@ -154,9 +154,9 @@ void rrs_lookup(rrs *rrs_from, question q, rrs *result) {
 
     int checkpoint = result->count;
 
-    bool is_cnamable = ntohs(q.footer.type) != 5;
     bool wildcard_allowed = true;
     bool soa = q.footer.type == htons(6);
+    bool is_cnamable = ntohs(q.footer.type) != 5 && !soa;
 
     da_foreach(rr, curr, rrs_from) {
         if (q.footer.clazz != curr->footer.clazz) continue;
